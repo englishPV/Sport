@@ -4,6 +4,10 @@ coverage
 .DS_Store
 *.local
 *.tsbuildinfo
+# Clé API : dépôt public, ne jamais la versionner
+API*.txt
+.env*
 # Carnet réel (données personnelles, jamais versionné)
+prompt.txt
 previous repetitions.txt
 userNotepad.txt

@@ -17,6 +17,8 @@
       try {
         var saved = JSON.parse(localStorage.getItem('sport-ddp:v5') || '{}')
         var theme = saved && saved.state && saved.state.settings && saved.state.settings.theme
+        // Sans choix enregistré, on suit le réglage du téléphone.
+ if (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark'
         if (theme === 'dark') document.documentElement.classList.add('dark')
       } catch (error) {}
     </script>

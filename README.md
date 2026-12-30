@@ -2,6 +2,17 @@
 
 Application web simple et claire pour suivre tes séances **Haut du corps (Up)** et **Jambes (Legs)** avec la **Double Progression Dynamique (DDP)**, un minuteur de repos automatique, l’import/export fidèle de ton bloc-notes `.txt` et un Coach IA Gemini.
 
+## Écran d'accueil : le mode direct
+
+L'accueil remplace le copier-coller dans Google AI Studio. Le carnet `.txt` est envoyé tel quel à `gemini-helium`, et seule la nouvelle séance est reprise puis insérée dans le carnet.
+
+- **Première séance** : 2 requêtes, celle du jour puis la suivante en arrière-plan.
+- **Ensuite** : la séance est déjà prête au clic, et 1 requête prépare la suivante.
+- **Erreurs passagères** (surcharge, coupure, réponse incomplète) : jusqu'à 3 essais. Un quota journalier épuisé ou une clé refusée ne sont pas retentés.
+- La clé et le carnet restent dans le navigateur. Le dépôt est public : ne jamais y ajouter `API.txt` ni `prompt.txt`.
+
+L'ancien suivi, décrit plus bas, reste accessible depuis les réglages. Avec Node 25 ou plus, les tests se lancent avec `NODE_OPTIONS=--no-experimental-webstorage`.
+
 ## Démarrage en local (Windows, macOS, Linux)
 
 Installe les dépendances :
