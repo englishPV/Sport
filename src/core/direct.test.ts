@@ -99,6 +99,17 @@ describe('envoi', () => {
     expect(onRetry.mock.calls).toEqual([[2], [3]])
   })
 
+  it('insiste jusqu’à 6 fois sur une surcharge, 3 fois sur une réponse inutilisable', async () => {
+    const patient = { ...request, retryDelaysMs: [0, 0, 0, 0, 0] }
+    const busy = () => httpError(503, 'overloaded')
+    const overloaded = stubFetch(busy, busy, busy, busy, busy, () => sse([chunk(REPLY, 'STOP')]))
+    expect((await generateSession(patient)).text).toBe(SESSION)
+    expect(overloaded).toHaveBeenCalledTimes(6)
+    const useless = stubFetch(...[1, 2, 3, 4].map(() => () => sse([chunk('Désolé.', 'STOP')])))
+    await expect(generateSession(patient)).rejects.toMatchObject({ kind: 'empty' })
+    expect(useless).toHaveBeenCalledTimes(3)
+  })
+
   it('refuse une séance du même type que la dernière', async () => {
     const wrong = REPLY.replace('📅 Séance Jambes — 30', '📅 Séance Up — 30')
     stubFetch(...[1, 2, 3].map(() => () => sse([chunk(wrong, 'STOP')])))

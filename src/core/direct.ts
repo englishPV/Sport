@@ -275,7 +275,9 @@ export interface DirectRequest {
 }
 
 const ATTEMPT_TIMEOUT_MS = 300_000
-const RETRY_DELAYS_MS = [5_000, 20_000]
+const RETRY_DELAYS_MS = [5_000, 15_000, 30_000, 60_000, 60_000]
+/** Une réponse reçue mais inutilisable a pu consommer du quota : 3 essais au plus. */
+const MAX_COSTLY_RETRIES = 2
 const RATE_LIMIT_WAIT_MS = 60_000
 const MAX_RATE_LIMIT_WAIT_MS = 90_000
 
@@ -336,7 +338,7 @@ export async function generateSession(request: DirectRequest): Promise<Generated
       return session
     } catch (raw) {
       const err = raw instanceof GeminiError ? raw : new GeminiError('unknown', String(raw))
-      const wait = retryDelay(err, delays[attempt])
+      const wait = retryDelay(err, delays[attempt], attempt)
       if (wait === null) throw friendlyError(err, attempt + 1)
       request.onRetry?.(attempt + 2)
       await pause(wait, request.signal)
@@ -344,13 +346,15 @@ export async function generateSession(request: DirectRequest): Promise<Generated
   }
 }
 
-function retryDelay(err: GeminiError, delay: number | undefined): number | null {
+function retryDelay(err: GeminiError, delay: number | undefined, attempt: number): number | null {
   if (delay === undefined) return null
+  if (err.kind === 'overloaded' || err.kind === 'network') return delay
+  if (attempt >= MAX_COSTLY_RETRIES) return null
   if (err.kind === 'rate_limited') {
     const wait = err.retryAfterMs ?? RATE_LIMIT_WAIT_MS
     return wait <= MAX_RATE_LIMIT_WAIT_MS ? wait : null
   }
-  return ['overloaded', 'network', 'timeout', 'empty'].includes(err.kind) ? delay : null
+  return err.kind === 'timeout' || err.kind === 'empty' ? delay : null
 }
 
 function friendlyError(err: GeminiError, attempts: number): GeminiError {

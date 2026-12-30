@@ -8,7 +8,7 @@ L'accueil remplace le copier-coller dans Google AI Studio. Le carnet `.txt` est 
 
 - **Première séance** : 2 requêtes, celle du jour puis la suivante en arrière-plan.
 - **Ensuite** : la séance est déjà prête au clic, et 1 requête prépare la suivante.
-- **Erreurs passagères** (surcharge, coupure, réponse incomplète) : jusqu'à 3 essais. Un quota journalier épuisé ou une clé refusée ne sont pas retentés.
+- **Erreurs passagères** : jusqu'à 6 essais espacés pour une surcharge ou une coupure, 3 pour une réponse inutilisable. Un quota journalier épuisé ou une clé refusée ne sont pas retentés.
 - La clé et le carnet restent dans le navigateur. Le dépôt est public : ne jamais y ajouter `API.txt` ni `prompt.txt`.
 
 L'ancien suivi, décrit plus bas, reste accessible depuis les réglages. Avec Node 25 ou plus, les tests se lancent avec `NODE_OPTIONS=--no-experimental-webstorage`.

@@ -374,7 +374,7 @@ export function DirectView({ onOpenTracker }: { onOpenTracker: () => void }) {
         <section className={`${CARD} flex flex-col gap-3`}>
           <p className="flex items-center gap-2 font-semibold" role="status">
             <Loader2 size={18} className="animate-spin" aria-hidden="true" />
-            {attempt > 1 ? `Google a eu un souci, essai ${attempt} sur 3…` : 'L’IA prépare ta séance…'}
+            {attempt > 1 ? `Google a eu un souci, essai ${attempt}…` : 'L’IA prépare ta séance…'}
           </p>
           <p className={MUTED}>{elapsed} s · compte 1 à 2 minutes. Garde cette page ouverte.</p>
           <button type="button" className={SECONDARY} onClick={stop}>
@@ -416,7 +416,7 @@ export function DirectView({ onOpenTracker }: { onOpenTracker: () => void }) {
           <p className={`flex items-center gap-2 ${MUTED}`}>
             <Loader2 size={16} className="shrink-0 animate-spin" aria-hidden="true" />
             {attempt > 1
-              ? `Prochaine séance : essai ${attempt} sur 3…`
+              ? `Prochaine séance : essai ${attempt}…`
               : 'La prochaine séance se prépare. Garde la page ouverte 1 à 2 minutes.'}
           </p>
         ) : null
